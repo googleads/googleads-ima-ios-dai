@@ -67,6 +67,8 @@ class VideoViewController: UIViewController,
   private var seekEndTime: TimeInterval = 0
   private var snapbackMode = false
   private var trackingContent = false
+  /// Tracks whether the initial orientation check after layout has completed.
+  private var didCheckInitialOrientation = false
 
   private var isContentPlaying: Bool { contentPlayer.rate != 0 }
 
@@ -101,10 +103,6 @@ class VideoViewController: UIViewController,
     view.bringSubviewToFront(videoView)
     view.bringSubviewToFront(videoControls)
 
-    if let windowScene = view.window?.windowScene, windowScene.interfaceOrientation.isLandscape {
-      viewDidEnterLandscape()
-    }
-
     adsLoader?.delegate = self
     setUpContentPlayer()
     updatePlayHeadState(isPlaying: false)
@@ -114,6 +112,12 @@ class VideoViewController: UIViewController,
   override func viewDidLayoutSubviews() {
     super.viewDidLayoutSubviews()
     contentPlayerLayer?.frame = videoView.bounds
+    if !didCheckInitialOrientation, let windowScene = view.window?.windowScene {
+      didCheckInitialOrientation = true
+      if windowScene.interfaceOrientation.isLandscape {
+        viewDidEnterLandscape()
+      }
+    }
   }
 
   override func viewDidAppear(_ animated: Bool) {
@@ -299,22 +303,22 @@ class VideoViewController: UIViewController,
 
   func viewDidEnterLandscape() {
     isFullScreen = true
-    let screenRect = UIScreen.main.bounds
+    let viewBounds = view.bounds
     let fullScreenVideoFrame = CGRect(
       x: 0,
       y: 0,
-      width: screenRect.width,
-      height: screenRect.height)
+      width: viewBounds.width,
+      height: viewBounds.height)
     fullScreenControlsFrame = CGRect(
       x: 0,
-      y: (screenRect.height - videoControls.frame.size.height),
-      width: screenRect.width,
+      y: (viewBounds.height - videoControls.frame.size.height),
+      width: viewBounds.width,
       height: videoControls.frame.size.height)
     isStatusBarHidden = true
     setNeedsStatusBarAppearanceUpdate()
     navigationController?.isNavigationBarHidden = true
     videoView.frame = fullScreenVideoFrame
-    contentPlayerLayer.frame = fullScreenVideoFrame
+    contentPlayerLayer?.frame = fullScreenVideoFrame
     videoControls.frame = fullScreenControlsFrame
     videoControls.isHidden = true
   }
