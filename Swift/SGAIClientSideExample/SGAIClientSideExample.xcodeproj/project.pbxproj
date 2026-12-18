@@ -11,6 +11,7 @@
 		D20D1DC82C1652260021D157 /* iPhone.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D20D1DC62C1652260021D157 /* iPhone.storyboard */; };
 		D20D1DC92C1652260021D157 /* iPad.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D20D1DC72C1652260021D157 /* iPad.storyboard */; };
 		D21627942C165053004B08EF /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D21627932C165053004B08EF /* AppDelegate.swift */; };
+		D21627962C165053004B08EF /* IMASceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D21627952C165053004B08EF /* IMASceneDelegate.swift */; };
 		D21627982C165053004B08EF /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D21627972C165053004B08EF /* ViewController.swift */; };
 		F83B366A554CF7673A7FECCB /* GoogleInteractiveMediaAds in Frameworks */ = {isa = PBXBuildFile; productRef = 23252C2537432A4BE55181B3 /* GoogleInteractiveMediaAds */; };
 /* End PBXBuildFile section */
@@ -21,6 +22,7 @@
 		D20D1DC72C1652260021D157 /* iPad.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = iPad.storyboard; sourceTree = "<group>"; };
 		D21627902C165053004B08EF /* SGAIClientSideExample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SGAIClientSideExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D21627932C165053004B08EF /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		D21627952C165053004B08EF /* IMASceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IMASceneDelegate.swift; sourceTree = "<group>"; };
 		D21627972C165053004B08EF /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
 		D21627A42C165055004B08EF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -58,6 +60,7 @@
 			children = (
 				128B5F362FABE60E00BC9E0C /* Secrets.swift */,
 				D21627932C165053004B08EF /* AppDelegate.swift */,
+				D21627952C165053004B08EF /* IMASceneDelegate.swift */,
 				D21627972C165053004B08EF /* ViewController.swift */,
 				D20D1DC72C1652260021D157 /* iPad.storyboard */,
 				D20D1DC62C1652260021D157 /* iPhone.storyboard */,
@@ -145,6 +148,7 @@
 			files = (
 				D21627982C165053004B08EF /* ViewController.swift in Sources */,
 				128B5F372FABE60E00BC9E0C /* Secrets.swift in Sources */,
+				D21627962C165053004B08EF /* IMASceneDelegate.swift in Sources */,
 				D21627942C165053004B08EF /* AppDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -295,7 +299,6 @@
 				INFOPLIST_FILE = app/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = iPhone.storyboard;
-				INFOPLIST_KEY_UIMainStoryboardFile = iPhone;
 				INFOPLIST_KEY_UIRequiredDeviceCapabilities = arm64;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -334,7 +337,6 @@
 				INFOPLIST_FILE = app/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = iPhone.storyboard;
-				INFOPLIST_KEY_UIMainStoryboardFile = iPhone;
 				INFOPLIST_KEY_UIRequiredDeviceCapabilities = arm64;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
