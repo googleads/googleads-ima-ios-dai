@@ -11,12 +11,12 @@
 // ANY KIND, either express or implied. See the License for the specific language governing
 // permissions and limitations under the License.
 
-import CoreData
 import UIKit
 
-@main class AppDelegate: UIResponder, UIApplicationDelegate {
+private let defaultSceneConfigurationName = "Default Configuration"
+private let iPadSceneConfigurationName = "iPad Configuration"
 
-  var window: UIWindow?
+@main class AppDelegate: UIResponder, UIApplicationDelegate {
 
   func application(
     _ application: UIApplication,
@@ -26,4 +26,18 @@ import UIKit
     return true
   }
 
+  // MARK: - UISceneSession lifecycle
+
+  func application(
+    _ application: UIApplication,
+    configurationForConnecting connectingSceneSession: UISceneSession,
+    options: UIScene.ConnectionOptions
+  ) -> UISceneConfiguration {
+    let configName =
+      UIDevice.current.userInterfaceIdiom == .pad
+      ? iPadSceneConfigurationName
+      : defaultSceneConfigurationName
+    return UISceneConfiguration(
+      name: configName, sessionRole: connectingSceneSession.role)
+  }
 }
